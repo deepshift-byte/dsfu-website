@@ -31,8 +31,9 @@ export default function HeaderClient({ nav, site }: { nav: NavItem[]; site: Site
     const btn = hdr.current.querySelector<HTMLElement>(`[data-top="${open}"]`);
     const panel = hdr.current.querySelector<HTMLElement>(`#mega${open}`);
     if (!btn || !panel) return;
-    const r = btn.getBoundingClientRect(), half = panel.offsetWidth / 2, vw = document.documentElement.clientWidth;
-    setX(Math.min(Math.max(r.left + r.width / 2, half + 24), vw - half - 24));
+    const r = btn.getBoundingClientRect(), half = panel.offsetWidth / 2;
+    const w = hdr.current.querySelector<HTMLElement>(".wrap")!.getBoundingClientRect();
+    setX(Math.min(Math.max(r.left + r.width / 2, w.left + half), w.right - half));
   }, [open]);
 
   const closeAll = useCallback(() => { setOpen(null); setDrawer(false); }, []);
