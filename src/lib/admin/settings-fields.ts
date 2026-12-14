@@ -29,6 +29,17 @@ export const SETTINGS_SECTIONS: Record<string, { title: string; intro: string; f
     { key: "involvedTitle", label: "Get involved heading" }, { key: "involvedText", label: "Get involved introduction", type: "textarea" },
     { key: "involvedImage", label: "Get involved photo", type: "image" },
   ] },
+  about: { title: "About page", intro: "The leaders’ messages and the partner section on the About us page. Until a message is written, its card says a message is coming soon.", fields: [
+    { key: "messagesTitle", label: "Heading above the messages" },
+    { key: "directorName", label: "Country Director’s name" }, { key: "directorRole", label: "Country Director’s title" },
+    { key: "directorPhoto", label: "Country Director’s photo", type: "image" },
+    { key: "directorMessage", label: "Message from the Country Director", type: "textarea", help: "In his own words. Leave an empty line between paragraphs." },
+    { key: "patronName", label: "Patron’s name" }, { key: "patronRole", label: "Patron’s title" },
+    { key: "patronPhoto", label: "Patron’s photo", type: "image" },
+    { key: "patronMessage", label: "Message from the Patron", type: "textarea", help: "In her own words. A short message works best." },
+    { key: "partnerTitle", label: "Partner section heading" }, { key: "partnerText", label: "Partner section text", type: "textarea" },
+    { key: "partnerWays", label: "Ways to partner", type: "lines", help: "One per line." },
+  ] },
   donate: { title: "Donations", intro: "The donate box on the home page and the Donate page.", fields: [
     { key: "title", label: "Heading" }, { key: "text", label: "Short text", type: "textarea" },
     { key: "currency", label: "Currency" }, { key: "amounts", label: "Suggested amounts", type: "lines", help: "One amount per line, numbers only." },

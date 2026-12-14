@@ -7,7 +7,7 @@ import { logout } from "@/app/admin/actions";
 const GROUPS: [string, [string, string][]][] = [
   ["", [["Dashboard", "/admin"], ["Inbox", "/admin/inbox"], ["Write an email", "/admin/compose"], ["Sent emails", "/admin/sent"]]],
   ["Website content", [["Homepage slides", "/admin/content/slides"], ["Programmes", "/admin/content/programmes"], ["Stories", "/admin/content/stories"], ["Events", "/admin/content/events"], ["News", "/admin/content/news"], ["Gallery photos", "/admin/content/photos"], ["Team", "/admin/content/team"], ["Partners", "/admin/content/partners"], ["Our journey", "/admin/content/milestones"], ["Numbers", "/admin/content/stats"], ["Pages", "/admin/content/pages"], ["Media library", "/admin/media"]]],
-  ["Settings", [["Site details", "/admin/settings/site"], ["Header menu", "/admin/settings/nav"], ["Footer", "/admin/settings/footer"], ["Announcement bar", "/admin/settings/announcement"], ["Homepage text", "/admin/settings/home"], ["Donations", "/admin/settings/donate"], ["Email (SMTP)", "/admin/settings/email"]]],
+  ["Settings", [["Site details", "/admin/settings/site"], ["Header menu", "/admin/settings/nav"], ["Footer", "/admin/settings/footer"], ["Announcement bar", "/admin/settings/announcement"], ["Homepage text", "/admin/settings/home"], ["About page", "/admin/settings/about"], ["Donations", "/admin/settings/donate"], ["Email (SMTP)", "/admin/settings/email"]]],
   ["Account", [["Users", "/admin/users"], ["My account", "/admin/account"]]],
 ];
 
