@@ -7,13 +7,19 @@ APP="$(pwd)"
 
 read -rp "Database name (for example dsfu_site): " DBNAME
 read -rp "Database user (often the same as the name): " DBUSER
-read -rsp "Database password (it will not show while you type): " DBPASS; echo
+# Ask for the password until it works (up to 5 tries); show only its length
+OK=0
+for TRY in 1 2 3 4 5; do
+  read -rsp "Database password (it will not show while you type): " DBPASS; echo
+  DBPASS="${DBPASS%$'\r'}"
+  echo "  received ${#DBPASS} characters"
+  if MYSQL_PWD="$DBPASS" mysql -u "$DBUSER" -h localhost -e "select 1" "$DBNAME" >/dev/null 2>&1; then
+    echo "  connected to the database"; OK=1; break
+  fi
+  echo "  that password did not work, try again"
+done
+[ "$OK" = 1 ] || { echo "Could not connect to the database. Nothing was changed."; exit 1; }
 read -rp "Website address (for example https://new.downsyndromeuganda.org): " SITE
-
-# Check the details work before writing anything
-if ! MYSQL_PWD="$DBPASS" mysql -u "$DBUSER" -h localhost -e "select 1" "$DBNAME" >/dev/null 2>&1; then
-  echo "Could not connect to the database with those details. Nothing was changed."; exit 1
-fi
 
 ENC=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$DBPASS")
 SECRET=$(head -c 48 /dev/urandom | base64 | tr -d '\n/+=' | head -c 64)
