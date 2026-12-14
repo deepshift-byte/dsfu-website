@@ -1,9 +1,10 @@
 generator client {
   provider = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x", "rhel-openssl-1.1.x"]
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -27,11 +28,11 @@ model HeroSlide {
   id        String  @id @default(cuid())
   tag       String
   title     String
-  text      String
+  text      String @db.Text
   image     String
   colour    String  @default("sky")
   ctaLabel  String  @default("Learn more")
-  ctaHref   String  @default("/about")
+  ctaHref   String  @default("/about") @db.VarChar(500)
   order     Int     @default(0)
   published Boolean @default(true)
 }
@@ -40,9 +41,9 @@ model Programme {
   id        String   @id @default(cuid())
   slug      String   @unique
   title     String
-  summary   String
-  body      String   @default("")
-  gallery   String[]  @default([])
+  summary   String @db.Text
+  body      String   @default("") @db.Text
+  gallery   Json?
   image     String
   colour    String   @default("sky")
   order     Int      @default(0)
@@ -55,9 +56,9 @@ model Story {
   slug      String   @unique
   title     String
   category  String   @default("Families")
-  summary   String
-  body      String   @default("")
-  gallery   String[]  @default([])
+  summary   String @db.Text
+  body      String   @default("") @db.Text
+  gallery   Json?
   image     String
   colour    String   @default("sun")
   order     Int      @default(0)
@@ -74,9 +75,9 @@ model Event {
   dayLabel  String    @default("") // big text on the badge, e.g. "21" or "Oct"
   startsAt  DateTime?
   location  String    @default("Kampala")
-  summary   String
-  body      String    @default("")
-  gallery   String[]  @default([])
+  summary   String @db.Text
+  body      String    @default("") @db.Text
+  gallery   Json?
   image     String
   colour    String    @default("sun")
   featured  Boolean   @default(false)
@@ -89,9 +90,9 @@ model Post {
   id          String   @id @default(cuid())
   slug        String   @unique
   title       String
-  summary     String
-  body        String   @default("")
-  gallery   String[]  @default([])
+  summary     String @db.Text
+  body        String   @default("") @db.Text
+  gallery   Json?
   image       String
   publishedAt DateTime @default(now())
   published   Boolean  @default(true)
@@ -101,7 +102,7 @@ model Post {
 model Photo {
   id        String   @id @default(cuid())
   image     String
-  caption   String   @default("")
+  caption   String   @default("") @db.Text
   category  String   @default("families") // awareness, sport, health, families, partners
   featured  Boolean  @default(false)
   order     Int      @default(0)
@@ -113,7 +114,7 @@ model TeamMember {
   slug      String  @unique
   name      String
   role      String
-  bio       String  @default("")
+  bio       String  @default("") @db.Text
   image     String
   colour    String  @default("sky")
   leader    Boolean @default(false)
@@ -133,7 +134,7 @@ model Milestone {
   id    String @id @default(cuid())
   year  String
   title String
-  text  String
+  text  String @db.Text
   image String
   colour String @default("sun")
   order Int    @default(0)
@@ -152,9 +153,9 @@ model Page {
   id        String   @id @default(cuid())
   slug      String   @unique
   title     String
-  summary   String   @default("")
-  body      String   @default("")
-  gallery   String[]  @default([])
+  summary   String   @default("") @db.Text
+  body      String   @default("") @db.Text
+  gallery   Json?
   image     String   @default("")
   published Boolean  @default(true)
   updatedAt DateTime @updatedAt
@@ -168,7 +169,7 @@ model Submission {
   email     String   @default("")
   phone     String   @default("")
   topic     String   @default("")
-  message   String   @default("")
+  message   String   @default("") @db.Text
   meta      Json?
   ip        String   @default("")
   read      Boolean  @default(false)
@@ -182,9 +183,9 @@ model EmailLog {
   id           String      @id @default(cuid())
   to           String
   subject      String
-  body         String
+  body         String @db.Text
   status       String // sent, failed
-  error        String      @default("")
+  error        String      @default("") @db.Text
   submissionId String?
   submission   Submission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
   sentBy       String      @default("")

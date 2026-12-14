@@ -14,7 +14,7 @@ export default async function Inbox({ searchParams }: P) {
   if (f === "unread") where.read = false;
   else if (["contact", "volunteer", "partner", "donate", "newsletter"].includes(f)) where.kind = f;
   if (!f || f === "unread") where.kind = { not: "newsletter" };
-  if (q) where.OR = ["name", "email", "phone", "message", "topic"].map(k => ({ [k]: { contains: q, mode: "insensitive" } }));
+  if (q) where.OR = ["name", "email", "phone", "message", "topic"].map(k => ({ [k]: { contains: q } }));
   const rows = await db.submission.findMany({ where, orderBy: { createdAt: "desc" }, take: 300 });
   return (
     <>

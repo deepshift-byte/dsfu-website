@@ -16,11 +16,13 @@ ADMIN_EMAIL=you@example.org ADMIN_PASSWORD='a-long-password' npm run seed
 npm run dev                   # http://localhost:3000 and /admin
 ```
 
-## Deploy
+## Deploy (Index Hosting, DirectAdmin + CloudLinux Node.js)
 
-Works on any host that runs Node 20+ with a PostgreSQL database.
+The site runs as a Node.js app with a MySQL/MariaDB database.
 
-- **Vercel + Supabase (recommended):** create a Supabase project, copy its Postgres connection string into `DATABASE_URL`. Set `STORAGE_DRIVER=s3` and the `S3_*` variables from Supabase Storage (S3 access keys) so uploads survive redeploys.
-- **VPS or Railway:** `npm run build && npm start`. Local uploads go to `UPLOAD_DIR` (default `./uploads`); keep that folder on a persistent disk.
-
-Email is configured inside the admin under Settings, Email (SMTP). The password is stored encrypted with `APP_SECRET`, so keep that value the same across deploys.
+1. Build: `npm ci && npm run build`. Copy `.next/standalone/` plus `.next/static` (to `.next/static`) and `public/` into one folder, add `scripts/create-admin.mjs`, `node_modules/bcryptjs`, and `deploy/configure.sh` with SQL dumps in `setup/`.
+2. On the server put that folder at `~/dsfu-app`.
+3. DirectAdmin > Databases: create a database. Then in the Terminal: `cd ~/dsfu-app && bash setup/configure.sh` (asks for the database password, writes `.env`, loads content).
+4. `node scripts/create-admin.mjs you@example.org "Your Name"` creates the admin login (asks for the password).
+5. DirectAdmin > Setup Node.js App: Node 22, application root `dsfu-app`, startup file `server.js`, mode production.
+6. Uploaded photos are kept in `~/dsfu-uploads`, outside the app folder, so they survive updates.

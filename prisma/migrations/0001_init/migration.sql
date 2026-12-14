@@ -1,271 +1,257 @@
--- CreateSchema
-CREATE SCHEMA IF NOT EXISTS "public";
+-- CreateTable
+CREATE TABLE `User` (
+    `id` VARCHAR(191) NOT NULL,
+    `email` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `passwordHash` VARCHAR(191) NOT NULL,
+    `role` VARCHAR(191) NOT NULL DEFAULT 'editor',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    UNIQUE INDEX `User_email_key`(`email`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "User" (
-    "id" TEXT NOT NULL,
-    "email" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "passwordHash" TEXT NOT NULL,
-    "role" TEXT NOT NULL DEFAULT 'editor',
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE `Setting` (
+    `key` VARCHAR(191) NOT NULL,
+    `value` JSON NOT NULL,
+    `updatedAt` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "User_pkey" PRIMARY KEY ("id")
-);
+    PRIMARY KEY (`key`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Setting" (
-    "key" TEXT NOT NULL,
-    "value" JSONB NOT NULL,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `HeroSlide` (
+    `id` VARCHAR(191) NOT NULL,
+    `tag` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `text` TEXT NOT NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sky',
+    `ctaLabel` VARCHAR(191) NOT NULL DEFAULT 'Learn more',
+    `ctaHref` VARCHAR(500) NOT NULL DEFAULT '/about',
+    `order` INTEGER NOT NULL DEFAULT 0,
+    `published` BOOLEAN NOT NULL DEFAULT true,
 
-    CONSTRAINT "Setting_pkey" PRIMARY KEY ("key")
-);
-
--- CreateTable
-CREATE TABLE "HeroSlide" (
-    "id" TEXT NOT NULL,
-    "tag" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "text" TEXT NOT NULL,
-    "image" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sky',
-    "ctaLabel" TEXT NOT NULL DEFAULT 'Learn more',
-    "ctaHref" TEXT NOT NULL DEFAULT '/about',
-    "order" INTEGER NOT NULL DEFAULT 0,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-
-    CONSTRAINT "HeroSlide_pkey" PRIMARY KEY ("id")
-);
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Programme" (
-    "id" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "summary" TEXT NOT NULL,
-    "body" TEXT NOT NULL DEFAULT '',
-    "image" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sky',
-    "order" INTEGER NOT NULL DEFAULT 0,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `Programme` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `summary` TEXT NOT NULL,
+    `body` TEXT NOT NULL DEFAULT '',
+    `gallery` JSON NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sky',
+    `order` INTEGER NOT NULL DEFAULT 0,
+    `published` BOOLEAN NOT NULL DEFAULT true,
+    `updatedAt` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "Programme_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Story" (
-    "id" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "category" TEXT NOT NULL DEFAULT 'Families',
-    "summary" TEXT NOT NULL,
-    "body" TEXT NOT NULL DEFAULT '',
-    "image" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sun',
-    "order" INTEGER NOT NULL DEFAULT 0,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Story_pkey" PRIMARY KEY ("id")
-);
+    UNIQUE INDEX `Programme_slug_key`(`slug`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Event" (
-    "id" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "dateLabel" TEXT NOT NULL,
-    "dayLabel" TEXT NOT NULL DEFAULT '',
-    "startsAt" TIMESTAMP(3),
-    "location" TEXT NOT NULL DEFAULT 'Kampala',
-    "summary" TEXT NOT NULL,
-    "body" TEXT NOT NULL DEFAULT '',
-    "image" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sun',
-    "featured" BOOLEAN NOT NULL DEFAULT false,
-    "order" INTEGER NOT NULL DEFAULT 0,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
+CREATE TABLE `Story` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `category` VARCHAR(191) NOT NULL DEFAULT 'Families',
+    `summary` TEXT NOT NULL,
+    `body` TEXT NOT NULL DEFAULT '',
+    `gallery` JSON NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sun',
+    `order` INTEGER NOT NULL DEFAULT 0,
+    `published` BOOLEAN NOT NULL DEFAULT true,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updatedAt` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "Event_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Post" (
-    "id" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "summary" TEXT NOT NULL,
-    "body" TEXT NOT NULL DEFAULT '',
-    "image" TEXT NOT NULL,
-    "publishedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Post_pkey" PRIMARY KEY ("id")
-);
+    UNIQUE INDEX `Story_slug_key`(`slug`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Photo" (
-    "id" TEXT NOT NULL,
-    "image" TEXT NOT NULL,
-    "caption" TEXT NOT NULL DEFAULT '',
-    "category" TEXT NOT NULL DEFAULT 'families',
-    "featured" BOOLEAN NOT NULL DEFAULT false,
-    "order" INTEGER NOT NULL DEFAULT 0,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE `Event` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `dateLabel` VARCHAR(191) NOT NULL,
+    `dayLabel` VARCHAR(191) NOT NULL DEFAULT '',
+    `startsAt` DATETIME(3) NULL,
+    `location` VARCHAR(191) NOT NULL DEFAULT 'Kampala',
+    `summary` TEXT NOT NULL,
+    `body` TEXT NOT NULL DEFAULT '',
+    `gallery` JSON NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sun',
+    `featured` BOOLEAN NOT NULL DEFAULT false,
+    `order` INTEGER NOT NULL DEFAULT 0,
+    `published` BOOLEAN NOT NULL DEFAULT true,
+    `updatedAt` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "Photo_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "TeamMember" (
-    "id" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "role" TEXT NOT NULL,
-    "bio" TEXT NOT NULL DEFAULT '',
-    "image" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sky',
-    "leader" BOOLEAN NOT NULL DEFAULT false,
-    "order" INTEGER NOT NULL DEFAULT 0,
-    "published" BOOLEAN NOT NULL DEFAULT true,
-
-    CONSTRAINT "TeamMember_pkey" PRIMARY KEY ("id")
-);
+    UNIQUE INDEX `Event_slug_key`(`slug`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Partner" (
-    "id" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "logo" TEXT NOT NULL,
-    "url" TEXT NOT NULL DEFAULT '',
-    "order" INTEGER NOT NULL DEFAULT 0,
+CREATE TABLE `Post` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `summary` TEXT NOT NULL,
+    `body` TEXT NOT NULL DEFAULT '',
+    `gallery` JSON NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `publishedAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `published` BOOLEAN NOT NULL DEFAULT true,
+    `updatedAt` DATETIME(3) NOT NULL,
 
-    CONSTRAINT "Partner_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Milestone" (
-    "id" TEXT NOT NULL,
-    "year" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "text" TEXT NOT NULL,
-    "image" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sun',
-    "order" INTEGER NOT NULL DEFAULT 0,
-
-    CONSTRAINT "Milestone_pkey" PRIMARY KEY ("id")
-);
+    UNIQUE INDEX `Post_slug_key`(`slug`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Stat" (
-    "id" TEXT NOT NULL,
-    "value" TEXT NOT NULL,
-    "suffix" TEXT NOT NULL DEFAULT '',
-    "label" TEXT NOT NULL,
-    "colour" TEXT NOT NULL DEFAULT 'sun',
-    "order" INTEGER NOT NULL DEFAULT 0,
+CREATE TABLE `Photo` (
+    `id` VARCHAR(191) NOT NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `caption` TEXT NOT NULL DEFAULT '',
+    `category` VARCHAR(191) NOT NULL DEFAULT 'families',
+    `featured` BOOLEAN NOT NULL DEFAULT false,
+    `order` INTEGER NOT NULL DEFAULT 0,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
-    CONSTRAINT "Stat_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "Page" (
-    "id" TEXT NOT NULL,
-    "slug" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "summary" TEXT NOT NULL DEFAULT '',
-    "body" TEXT NOT NULL DEFAULT '',
-    "image" TEXT NOT NULL DEFAULT '',
-    "published" BOOLEAN NOT NULL DEFAULT true,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "Page_pkey" PRIMARY KEY ("id")
-);
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Submission" (
-    "id" TEXT NOT NULL,
-    "kind" TEXT NOT NULL,
-    "name" TEXT NOT NULL DEFAULT '',
-    "email" TEXT NOT NULL DEFAULT '',
-    "phone" TEXT NOT NULL DEFAULT '',
-    "topic" TEXT NOT NULL DEFAULT '',
-    "message" TEXT NOT NULL DEFAULT '',
-    "meta" JSONB,
-    "ip" TEXT NOT NULL DEFAULT '',
-    "read" BOOLEAN NOT NULL DEFAULT false,
-    "archived" BOOLEAN NOT NULL DEFAULT false,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE `TeamMember` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `role` VARCHAR(191) NOT NULL,
+    `bio` TEXT NOT NULL DEFAULT '',
+    `image` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sky',
+    `leader` BOOLEAN NOT NULL DEFAULT false,
+    `order` INTEGER NOT NULL DEFAULT 0,
+    `published` BOOLEAN NOT NULL DEFAULT true,
 
-    CONSTRAINT "Submission_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "EmailLog" (
-    "id" TEXT NOT NULL,
-    "to" TEXT NOT NULL,
-    "subject" TEXT NOT NULL,
-    "body" TEXT NOT NULL,
-    "status" TEXT NOT NULL,
-    "error" TEXT NOT NULL DEFAULT '',
-    "submissionId" TEXT,
-    "sentBy" TEXT NOT NULL DEFAULT '',
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT "EmailLog_pkey" PRIMARY KEY ("id")
-);
+    UNIQUE INDEX `TeamMember_slug_key`(`slug`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "Media" (
-    "id" TEXT NOT NULL,
-    "url" TEXT NOT NULL,
-    "name" TEXT NOT NULL,
-    "width" INTEGER NOT NULL DEFAULT 0,
-    "height" INTEGER NOT NULL DEFAULT 0,
-    "size" INTEGER NOT NULL DEFAULT 0,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE `Partner` (
+    `id` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `logo` VARCHAR(191) NOT NULL,
+    `url` VARCHAR(191) NOT NULL DEFAULT '',
+    `order` INTEGER NOT NULL DEFAULT 0,
 
-    CONSTRAINT "Media_pkey" PRIMARY KEY ("id")
-);
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE "RateLimit" (
-    "id" TEXT NOT NULL,
-    "bucket" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE `Milestone` (
+    `id` VARCHAR(191) NOT NULL,
+    `year` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `text` TEXT NOT NULL,
+    `image` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sun',
+    `order` INTEGER NOT NULL DEFAULT 0,
 
-    CONSTRAINT "RateLimit_pkey" PRIMARY KEY ("id")
-);
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- CreateIndex
-CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+-- CreateTable
+CREATE TABLE `Stat` (
+    `id` VARCHAR(191) NOT NULL,
+    `value` VARCHAR(191) NOT NULL,
+    `suffix` VARCHAR(191) NOT NULL DEFAULT '',
+    `label` VARCHAR(191) NOT NULL,
+    `colour` VARCHAR(191) NOT NULL DEFAULT 'sun',
+    `order` INTEGER NOT NULL DEFAULT 0,
 
--- CreateIndex
-CREATE UNIQUE INDEX "Programme_slug_key" ON "Programme"("slug");
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- CreateIndex
-CREATE UNIQUE INDEX "Story_slug_key" ON "Story"("slug");
+-- CreateTable
+CREATE TABLE `Page` (
+    `id` VARCHAR(191) NOT NULL,
+    `slug` VARCHAR(191) NOT NULL,
+    `title` VARCHAR(191) NOT NULL,
+    `summary` TEXT NOT NULL DEFAULT '',
+    `body` TEXT NOT NULL DEFAULT '',
+    `gallery` JSON NULL,
+    `image` VARCHAR(191) NOT NULL DEFAULT '',
+    `published` BOOLEAN NOT NULL DEFAULT true,
+    `updatedAt` DATETIME(3) NOT NULL,
 
--- CreateIndex
-CREATE UNIQUE INDEX "Event_slug_key" ON "Event"("slug");
+    UNIQUE INDEX `Page_slug_key`(`slug`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- CreateIndex
-CREATE UNIQUE INDEX "Post_slug_key" ON "Post"("slug");
+-- CreateTable
+CREATE TABLE `Submission` (
+    `id` VARCHAR(191) NOT NULL,
+    `kind` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL DEFAULT '',
+    `email` VARCHAR(191) NOT NULL DEFAULT '',
+    `phone` VARCHAR(191) NOT NULL DEFAULT '',
+    `topic` VARCHAR(191) NOT NULL DEFAULT '',
+    `message` TEXT NOT NULL DEFAULT '',
+    `meta` JSON NULL,
+    `ip` VARCHAR(191) NOT NULL DEFAULT '',
+    `read` BOOLEAN NOT NULL DEFAULT false,
+    `archived` BOOLEAN NOT NULL DEFAULT false,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
--- CreateIndex
-CREATE UNIQUE INDEX "TeamMember_slug_key" ON "TeamMember"("slug");
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- CreateIndex
-CREATE UNIQUE INDEX "Page_slug_key" ON "Page"("slug");
+-- CreateTable
+CREATE TABLE `EmailLog` (
+    `id` VARCHAR(191) NOT NULL,
+    `to` VARCHAR(191) NOT NULL,
+    `subject` VARCHAR(191) NOT NULL,
+    `body` TEXT NOT NULL,
+    `status` VARCHAR(191) NOT NULL,
+    `error` TEXT NOT NULL DEFAULT '',
+    `submissionId` VARCHAR(191) NULL,
+    `sentBy` VARCHAR(191) NOT NULL DEFAULT '',
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
--- CreateIndex
-CREATE INDEX "RateLimit_bucket_createdAt_idx" ON "RateLimit"("bucket", "createdAt");
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `Media` (
+    `id` VARCHAR(191) NOT NULL,
+    `url` VARCHAR(191) NOT NULL,
+    `name` VARCHAR(191) NOT NULL,
+    `width` INTEGER NOT NULL DEFAULT 0,
+    `height` INTEGER NOT NULL DEFAULT 0,
+    `size` INTEGER NOT NULL DEFAULT 0,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+-- CreateTable
+CREATE TABLE `RateLimit` (
+    `id` VARCHAR(191) NOT NULL,
+    `bucket` VARCHAR(191) NOT NULL,
+    `createdAt` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+
+    INDEX `RateLimit_bucket_createdAt_idx`(`bucket`, `createdAt`),
+    PRIMARY KEY (`id`)
+) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- AddForeignKey
-ALTER TABLE "EmailLog" ADD CONSTRAINT "EmailLog_submissionId_fkey" FOREIGN KEY ("submissionId") REFERENCES "Submission"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `EmailLog` ADD CONSTRAINT `EmailLog_submissionId_fkey` FOREIGN KEY (`submissionId`) REFERENCES `Submission`(`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
