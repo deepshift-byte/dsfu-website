@@ -20,10 +20,16 @@ async function ask(q) {
   return value ?? "";
 }
 
-const pw = await ask("New password (at least 10 characters): ");
-if (pw.length < 10) { console.error("Too short. Nothing was changed."); process.exit(1); }
-const again = await ask("Type it again: ");
-if (pw !== again) { console.error("The two passwords are different. Nothing was changed."); process.exit(1); }
+let pw = "";
+for (let tries = 0; tries < 5; tries++) {
+  const first = (await ask("New password (at least 10 characters): ")).replace(/\r$/, "");
+  console.log(`  received ${first.length} characters`);
+  if (first.length < 10) { console.log("  too short, try again"); continue; }
+  const again = (await ask("Type it again: ")).replace(/\r$/, "");
+  if (first !== again) { console.log("  the two did not match, try again"); continue; }
+  pw = first; break;
+}
+if (!pw) { console.error("No password set. Nothing was changed."); process.exit(1); }
 
 rl.close();
 const db = new PrismaClient();
