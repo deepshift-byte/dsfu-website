@@ -1,0 +1,3 @@
+module.exports=[17332,a=>{"use strict";var b=a.i(87924),c=a.i(72131);a.s(["default",0,function({action:a,fields:d,label:e="Delete"}){let[f,g]=(0,c.useState)(!1);return f?(0,b.jsxs)("form",{action:a,className:"ad-row",style:{gap:6,flexWrap:"nowrap"},children:[Object.entries(d).map(([a,c])=>(0,b.jsx)("input",{type:"hidden",name:a,value:c},a)),(0,b.jsx)("button",{className:"ad-btn ad-btn--danger ad-btn--sm",autoFocus:!0,children:"Yes, delete"}),(0,b.jsx)("button",{type:"button",className:"ad-btn ad-btn--line ad-btn--sm",onClick:()=>g(!1),children:"Keep"})]}):(0,b.jsx)("button",{type:"button",className:"ad-btn ad-btn--danger ad-btn--sm",onClick:()=>g(!0),children:e})}])}];
+
+//# sourceMappingURL=src_components_admin_ConfirmDelete_tsx_15xgmgjl3r710._.js.map

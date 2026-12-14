@@ -1,0 +1,15 @@
+{
+  "node": {
+    "60a027ca458f602df6329f71a5cdd12fc0b9a5314c": {
+      "workers": {
+        "app/(site)/page": {
+          "moduleId": 64656,
+          "async": false
+        }
+      },
+      "exportedName": "submitForm",
+      "filename": "src/app/actions/forms.ts"
+    }
+  },
+  "edge": {}
+}

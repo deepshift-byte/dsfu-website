@@ -1,0 +1,25 @@
+{
+  "node": {
+    "60a027ca458f602df6329f71a5cdd12fc0b9a5314c": {
+      "workers": {
+        "app/admin/login/page": {
+          "moduleId": 73413,
+          "async": true
+        }
+      },
+      "exportedName": "submitForm",
+      "filename": "src/app/actions/forms.ts"
+    },
+    "606db6b5e60c77aefc5dc244c9e3054b551a653241": {
+      "workers": {
+        "app/admin/login/page": {
+          "moduleId": 73413,
+          "async": true
+        }
+      },
+      "exportedName": "login",
+      "filename": "src/app/admin/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,45 @@
+{
+  "node": {
+    "60a027ca458f602df6329f71a5cdd12fc0b9a5314c": {
+      "workers": {
+        "app/admin/(panel)/settings/[section]/page": {
+          "moduleId": 71458,
+          "async": true
+        }
+      },
+      "exportedName": "submitForm",
+      "filename": "src/app/actions/forms.ts"
+    },
+    "009fe105540257c4533e54204fb87eb16a01584ea5": {
+      "workers": {
+        "app/admin/(panel)/settings/[section]/page": {
+          "moduleId": 71458,
+          "async": true
+        }
+      },
+      "exportedName": "logout",
+      "filename": "src/app/admin/actions.ts"
+    },
+    "60791caa3e608e1ab3444dbeb36b42c7d3e0bf77d6": {
+      "workers": {
+        "app/admin/(panel)/settings/[section]/page": {
+          "moduleId": 71458,
+          "async": true
+        }
+      },
+      "exportedName": "saveSettings",
+      "filename": "src/app/admin/actions.ts"
+    },
+    "60feff33b8055abf42049b9bdc8ea164402085671f": {
+      "workers": {
+        "app/admin/(panel)/settings/[section]/page": {
+          "moduleId": 71458,
+          "async": true
+        }
+      },
+      "exportedName": "saveSmtp",
+      "filename": "src/app/admin/actions.ts"
+    }
+  },
+  "edge": {}
+}

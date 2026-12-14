@@ -1,0 +1,3 @@
+module.exports=[88800,a=>{"use strict";var b=a.i(87924),c=a.i(72131);a.s(["default",0,function({url:a}){let[d,e]=(0,c.useState)(!1);return(0,b.jsx)("button",{type:"button",className:"ad-btn ad-btn--soft ad-btn--sm",onClick:async()=>{await navigator.clipboard.writeText(a),e(!0),setTimeout(()=>e(!1),1500)},children:d?"Copied":"Copy link"})}])}];
+
+//# sourceMappingURL=src_components_admin_CopyUrl_tsx_0h5slnrus7vip._.js.map

@@ -1,0 +1,35 @@
+{
+  "node": {
+    "60a027ca458f602df6329f71a5cdd12fc0b9a5314c": {
+      "workers": {
+        "app/admin/(panel)/account/page": {
+          "moduleId": 15804,
+          "async": true
+        }
+      },
+      "exportedName": "submitForm",
+      "filename": "src/app/actions/forms.ts"
+    },
+    "009fe105540257c4533e54204fb87eb16a01584ea5": {
+      "workers": {
+        "app/admin/(panel)/account/page": {
+          "moduleId": 15804,
+          "async": true
+        }
+      },
+      "exportedName": "logout",
+      "filename": "src/app/admin/actions.ts"
+    },
+    "60ddb895e393765e41eb651c68db20aa89242119a0": {
+      "workers": {
+        "app/admin/(panel)/account/page": {
+          "moduleId": 15804,
+          "async": true
+        }
+      },
+      "exportedName": "changePassword",
+      "filename": "src/app/admin/actions.ts"
+    }
+  },
+  "edge": {}
+}

@@ -1,0 +1,3 @@
+{
+  "/(site)/stories/[slug]/page": "app/(site)/stories/[slug]/page.js"
+}
