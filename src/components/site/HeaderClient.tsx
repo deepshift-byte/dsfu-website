@@ -24,6 +24,16 @@ export default function HeaderClient({ nav, site }: { nav: NavItem[]; site: Site
   const drawerRef = useRef<HTMLDivElement>(null);
   const hoverT = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverAt = useRef(0);
+  const [x, setX] = useState<number | null>(null);
+  // keep each panel under its own menu button, without running off the screen
+  useEffect(() => {
+    if (open === null || !hdr.current) return;
+    const btn = hdr.current.querySelector<HTMLElement>(`[data-top="${open}"]`);
+    const panel = hdr.current.querySelector<HTMLElement>(`#mega${open}`);
+    if (!btn || !panel) return;
+    const r = btn.getBoundingClientRect(), half = panel.offsetWidth / 2, vw = document.documentElement.clientWidth;
+    setX(Math.min(Math.max(r.left + r.width / 2, half + 24), vw - half - 24));
+  }, [open]);
 
   const closeAll = useCallback(() => { setOpen(null); setDrawer(false); }, []);
 
@@ -72,7 +82,7 @@ export default function HeaderClient({ nav, site }: { nav: NavItem[]; site: Site
 
   const hoverOpen = (i: number | null) => {
     if (hoverT.current) clearTimeout(hoverT.current);
-    if (!matchMedia("(hover: hover) and (min-width: 1081px)").matches) return;
+    if (!matchMedia("(hover: hover) and (min-width: 1201px)").matches) return;
     hoverT.current = setTimeout(() => { if (i !== null) hoverAt.current = Date.now(); setOpen(i); }, i === null ? 180 : 90);
   };
 
@@ -110,32 +120,30 @@ export default function HeaderClient({ nav, site }: { nav: NavItem[]; site: Site
           </div>
         </div>
         {nav.map((item, i) => item.children?.length ? (
-          <div key={i} id={`mega${i}`} className={`mega${open === i ? " open" : ""}`} onMouseEnter={() => hoverOpen(i)} aria-hidden={open !== i}>
+          <div key={i} id={`mega${i}`} className={`mega${open === i ? " open" : ""}${item.children.length <= 3 || !item.feature?.image ? " mega--sm" : ""}`} onMouseEnter={() => hoverOpen(i)} aria-hidden={open !== i} style={open === i && x !== null ? { left: x } : undefined}>
             <div className="mega-in">
-              <div className="wrap mega-grid">
-                <div className="mega-intro">
-                  <h2>{item.label}</h2>
-                  {item.feature?.text ? <p>{item.feature.text}</p> : null}
-                  <Link className="btn btn--soft" href={item.href} tabIndex={open === i ? 0 : -1}>Go to {item.label.toLowerCase()}</Link>
+              <div className="mega-grid">
+                <div className="mega-col">
+                  <ul className="mega-links">
+                    {item.children.map((c, j) => (
+                      <li key={j} style={cv(COLOURS[j % COLOURS.length])}>
+                        <Link href={c.href} tabIndex={open === i ? 0 : -1}>
+                          <span className="dot" aria-hidden="true" />
+                          <b>{c.label}</b>
+                          <span>{c.text || ""}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className="mega-all" href={item.href} tabIndex={open === i ? 0 : -1}>All of {item.label.toLowerCase()} <Arrow /></Link>
                 </div>
-                <ul className="mega-links">
-                  {item.children.map((c, j) => (
-                    <li key={j} style={cv(COLOURS[j % COLOURS.length])}>
-                      <Link href={c.href} tabIndex={open === i ? 0 : -1}>
-                        <span className="dot" aria-hidden="true"><Arrow /></span>
-                        <b>{c.label}</b>
-                        <span>{c.text || ""}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                {item.feature?.image ? (
+                {item.children.length > 3 && item.feature?.image ? (
                   <Link className="mega-feat" href={item.feature.href || item.href} tabIndex={open === i ? 0 : -1}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={item.feature.image} alt="" loading="lazy" />
-                    <div><h3>{item.feature.title}</h3></div>
+                    <div><h3>{item.feature.title}</h3>{item.feature.text ? <p>{item.feature.text}</p> : null}</div>
                   </Link>
-                ) : <div />}
+                ) : null}
               </div>
             </div>
           </div>
