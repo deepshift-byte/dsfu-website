@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Down Syndrome Foundation Uganda website
 
-## Getting Started
+Next.js 16 site with a built-in admin portal at `/admin`.
 
-First, run the development server:
+- Public site: home, about, programmes, stories, events, news, gallery, team, partners, get involved, donate, contact, and any extra pages. Every card opens a detail page.
+- Admin: create, edit, delete and reorder slides, programmes, stories, events, news, photos, team, partners, journey milestones, numbers and pages. Edit the header menu, footer, announcement bar, homepage text, donation details and site details. Upload photos (resized to WebP automatically).
+- Inbox: every website form (contact, volunteer, partner, donation pledge, newsletter) is saved, emailed to the team when SMTP is set up, and can be answered from the admin. Sent emails are logged.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env          # set DATABASE_URL and a long random APP_SECRET
+npm install
+npx prisma migrate deploy     # creates the tables
+ADMIN_EMAIL=you@example.org ADMIN_PASSWORD='a-long-password' npm run seed
+npm run dev                   # http://localhost:3000 and /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Works on any host that runs Node 20+ with a PostgreSQL database.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Vercel + Supabase (recommended):** create a Supabase project, copy its Postgres connection string into `DATABASE_URL`. Set `STORAGE_DRIVER=s3` and the `S3_*` variables from Supabase Storage (S3 access keys) so uploads survive redeploys.
+- **VPS or Railway:** `npm run build && npm start`. Local uploads go to `UPLOAD_DIR` (default `./uploads`); keep that folder on a persistent disk.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Email is configured inside the admin under Settings, Email (SMTP). The password is stored encrypted with `APP_SECRET`, so keep that value the same across deploys.

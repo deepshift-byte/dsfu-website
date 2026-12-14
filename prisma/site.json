@@ -1,0 +1,209 @@
+{
+ "programmes": [
+  {
+   "id": "health",
+   "title": "Specialised health care",
+   "short": "Free check-ups, referrals and heart surgery for children who need it.",
+   "body": [
+    "Compassionate health care is a basic right. Many children with Down syndrome are born with heart conditions and need specialist care that families cannot reach on their own.",
+    "Our team lobbies for specialised medical services and links families to them, from routine check-ups to life-changing treatment. With partners such as Chain of Hope, children like Kirabo Keith and Jane Amorioit have had successful heart surgery in Barcelona."
+   ],
+   "photo": "dsc01663",
+   "alt": "A health worker examines a boy with Down syndrome during a medical check-up"
+  },
+  {
+   "id": "education",
+   "title": "Inclusive education",
+   "short": "Helping every child learn, in school and at home.",
+   "body": [
+    "We believe education changes lives. We push for inclusive schooling and support personalised learning so each child can reach their full potential.",
+    "By breaking down barriers in the classroom, we help children grow in independence and gain the skills they need for a full life."
+   ],
+   "photo": "dsc08100",
+   "alt": "A mother helps her son with Down syndrome draw at a learning session"
+  },
+  {
+   "id": "awareness",
+   "title": "Community awareness",
+   "short": "Ending myths and stigma, in Kampala and across the country.",
+   "body": [
+    "Raising awareness is at the heart of our work. Through campaigns, walks and the yearly World Down Syndrome Day celebration, we promote understanding, acceptance and inclusion.",
+    "Every October we travel to different parts of Uganda to bring the message about Down syndrome to more communities."
+   ],
+   "photo": "dosfubg1",
+   "alt": "Families in blue T-shirts walk along a road holding an awareness banner"
+  },
+  {
+   "id": "advocacy",
+   "title": "Lobbying and advocacy",
+   "short": "Speaking up for the rights of people with Down syndrome.",
+   "body": [
+    "We work with government, health institutions and disability networks so that policies and services include people with Down syndrome.",
+    "DoSFU is a founding member of the Africa Down Syndrome Network and works alongside partners across Africa and the world."
+   ],
+   "photo": "dsc04335",
+   "alt": "Founder members of the Africa Down Syndrome Network meeting in Johannesburg in 2014"
+  },
+  {
+   "id": "skills",
+   "title": "Skills and income for families",
+   "short": "Crafts, bee keeping and small projects that put food on the table.",
+   "body": [
+    "Families affected by Down syndrome often struggle to make ends meet. We train parents, especially mothers, in income-generating skills.",
+    "Women make and sell crafts, and families run projects such as bee keeping, so that they can provide their daily bread."
+   ],
+   "photo": "dsc01065",
+   "alt": "Colourful hand-woven bags and crafts made by mothers in the programme"
+  },
+  {
+   "id": "sports",
+   "title": "Inclusive sports and fun",
+   "short": "Football, music, art and dance, because every child has the right to play.",
+   "body": [
+    "We believe every child has the right to take part in sport. Our talent expo and football days give children the chance to compete, perform and win medals.",
+    "Fun and laughter are a basic part of every child’s life, so we organise outings, music, art and dance throughout the year."
+   ],
+   "photo": "dsc01572",
+   "alt": "Children in red football kits receive medals on a football pitch"
+  }
+ ],
+ "team": [
+  {
+   "name": "Dr. Thelma Awori",
+   "role": "Patron",
+   "photo": "thelma"
+  },
+  {
+   "name": "Michael Okiro Emadit",
+   "role": "Country Director",
+   "photo": "michael"
+  },
+  {
+   "name": "James Oniaun",
+   "role": "Director of Programmes",
+   "photo": "james"
+  },
+  {
+   "name": "Rosina Dowlen",
+   "role": "Executive Officer",
+   "photo": "rosina"
+  },
+  {
+   "name": "Sr. Joyce Achom",
+   "role": "Health Coordinator",
+   "photo": "joyce"
+  },
+  {
+   "name": "Byamugisha Peter",
+   "role": "ICT",
+   "photo": "peter"
+  },
+  {
+   "name": "Emmanuel Erongu",
+   "role": "Volunteer",
+   "photo": "emmanuel"
+  }
+ ],
+ "events": [
+  {
+   "day": "21",
+   "month": "March",
+   "title": "World Down Syndrome Day",
+   "body": "For more than 20 years we have celebrated World Down Syndrome Day here in Kampala. Families, children, partners and friends come together to celebrate and raise awareness.",
+   "photo": "dsc08315",
+   "alt": "A woman in a traditional gomesi stands on a red carpet in front of a 21 March banner"
+  },
+  {
+   "day": "",
+   "month": "October",
+   "title": "Down Syndrome Awareness Month",
+   "body": "The whole month is given to spreading the message about Down syndrome. We travel to different parts of the country to bring Down syndrome to light.",
+   "photo": "dsc00999",
+   "alt": "A long line of families in blue awareness T-shirts outdoors"
+  },
+  {
+   "day": "",
+   "month": "November",
+   "title": "Fun activities for children",
+   "body": "A month of sports, music, art and dance for the children, with outings and plenty of laughter.",
+   "photo": "dsc01498",
+   "alt": "Children perform a dance on stage under bright lights"
+  }
+ ],
+ "milestones": [
+  {
+   "year": "2005",
+   "text": "Down Syndrome Foundation Uganda begins its work in Kampala."
+  },
+  {
+   "year": "2009",
+   "text": "Peggy Devine, president of Uganda Spirit USA, meets the founder members."
+  },
+  {
+   "year": "2014",
+   "text": "DoSFU joins other country representatives in Johannesburg as a founder member of the Africa Down Syndrome Network."
+  },
+  {
+   "year": "2018",
+   "text": "Children and parents prepare to climb Mount Elgon to raise awareness."
+  },
+  {
+   "year": "Today",
+   "text": "Support groups in Kampala and Gulu, health referrals, inclusive sports, and income projects for families."
+  }
+ ],
+ "partners": [
+  {
+   "name": "Down Syndrome International",
+   "logo": "dsi"
+  },
+  {
+   "name": "Global Down Syndrome Foundation",
+   "logo": "gdsf"
+  },
+  {
+   "name": "Africa Down Syndrome Network",
+   "logo": "adsn"
+  },
+  {
+   "name": "Chain of Hope",
+   "logo": "chain-of-hope"
+  },
+  {
+   "name": "Uganda Heart Institute",
+   "logo": "uhi"
+  },
+  {
+   "name": "Rowan’s Down Syndrome Awareness Centre",
+   "logo": "rowan"
+  },
+  {
+   "name": "Down’s Syndrome Association",
+   "logo": "dsa"
+  },
+  {
+   "name": "Global Livingston Institute",
+   "logo": "gli"
+  },
+  {
+   "name": "World Patients Alliance",
+   "logo": "wpa"
+  },
+  {
+   "name": "Deborah Foundation",
+   "logo": "deborah"
+  },
+  {
+   "name": "Charter for Change",
+   "logo": "c4c"
+  },
+  {
+   "name": "Disability Support International",
+   "logo": "disability-support"
+  },
+  {
+   "name": "Brood Uganda Ltd",
+   "logo": "brood"
+  }
+ ]
+}

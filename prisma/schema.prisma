@@ -1,0 +1,205 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("editor") // "admin" or "editor"
+  createdAt    DateTime @default(now())
+}
+
+// Key/value site settings: site info, header menu, footer, donate box, SMTP (password encrypted), homepage text
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model HeroSlide {
+  id        String  @id @default(cuid())
+  tag       String
+  title     String
+  text      String
+  image     String
+  colour    String  @default("sky")
+  ctaLabel  String  @default("Learn more")
+  ctaHref   String  @default("/about")
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+model Programme {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  summary   String
+  body      String   @default("")
+  image     String
+  colour    String   @default("sky")
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model Story {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  category  String   @default("Families")
+  summary   String
+  body      String   @default("")
+  image     String
+  colour    String   @default("sun")
+  order     Int      @default(0)
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  title     String
+  dateLabel String // e.g. "21 March" or "October"
+  dayLabel  String    @default("") // big text on the badge, e.g. "21" or "Oct"
+  startsAt  DateTime?
+  location  String    @default("Kampala")
+  summary   String
+  body      String    @default("")
+  image     String
+  colour    String    @default("sun")
+  featured  Boolean   @default(false)
+  order     Int       @default(0)
+  published Boolean   @default(true)
+  updatedAt DateTime  @updatedAt
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  body        String   @default("")
+  image       String
+  publishedAt DateTime @default(now())
+  published   Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+model Photo {
+  id        String   @id @default(cuid())
+  image     String
+  caption   String   @default("")
+  category  String   @default("families") // awareness, sport, health, families, partners
+  featured  Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model TeamMember {
+  id        String  @id @default(cuid())
+  slug      String  @unique
+  name      String
+  role      String
+  bio       String  @default("")
+  image     String
+  colour    String  @default("sky")
+  leader    Boolean @default(false)
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+model Partner {
+  id    String @id @default(cuid())
+  name  String
+  logo  String
+  url   String @default("")
+  order Int    @default(0)
+}
+
+model Milestone {
+  id    String @id @default(cuid())
+  year  String
+  title String
+  text  String
+  image String
+  colour String @default("sun")
+  order Int    @default(0)
+}
+
+model Stat {
+  id     String @id @default(cuid())
+  value  String
+  suffix String @default("")
+  label  String
+  colour String @default("sun")
+  order  Int    @default(0)
+}
+
+model Page {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  summary   String   @default("")
+  body      String   @default("")
+  image     String   @default("")
+  published Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+// Messages sent through the website forms
+model Submission {
+  id        String   @id @default(cuid())
+  kind      String // contact, volunteer, partner, donate, newsletter
+  name      String   @default("")
+  email     String   @default("")
+  phone     String   @default("")
+  topic     String   @default("")
+  message   String   @default("")
+  meta      Json?
+  ip        String   @default("")
+  read      Boolean  @default(false)
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  replies   EmailLog[]
+}
+
+// Emails sent from the admin (replies and new messages) and notification emails
+model EmailLog {
+  id           String      @id @default(cuid())
+  to           String
+  subject      String
+  body         String
+  status       String // sent, failed
+  error        String      @default("")
+  submissionId String?
+  submission   Submission? @relation(fields: [submissionId], references: [id], onDelete: SetNull)
+  sentBy       String      @default("")
+  createdAt    DateTime    @default(now())
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  name      String
+  width     Int      @default(0)
+  height    Int      @default(0)
+  size      Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model RateLimit {
+  id        String   @id @default(cuid())
+  bucket    String
+  createdAt DateTime @default(now())
+
+  @@index([bucket, createdAt])
+}
