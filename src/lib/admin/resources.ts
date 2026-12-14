@@ -1,5 +1,5 @@
 // Describes every editable content type once. The admin list, form and save action are all built from this.
-export type FieldType = "text" | "textarea" | "markdown" | "image" | "colour" | "bool" | "number" | "select" | "date" | "slug" | "url";
+export type FieldType = "text" | "textarea" | "markdown" | "image" | "colour" | "bool" | "number" | "select" | "date" | "slug" | "url" | "gallery";
 export type Field = { name: string; label: string; type: FieldType; required?: boolean; options?: [string, string][]; help?: string; from?: string };
 export type Resource = {
   key: string; model: string; label: string; singular: string; intro: string;
@@ -32,6 +32,7 @@ export const RESOURCES: Resource[] = [
       { name: "summary", label: "Short summary for cards", type: "textarea", required: true },
       { name: "body", label: "Full page text", type: "markdown" },
       { name: "image", label: "Photo", type: "image", required: true },
+      { name: "gallery", label: "More photos for this programme", type: "gallery", help: "Shown as a photo grid on the page. Visitors can tap to enlarge." },
       colour, published, order] },
   { key: "stories", model: "story", label: "Stories", singular: "story", intro: "Family stories. Each card opens its own page.", title: "title", image: "image",
     columns: ["category", "published"], orderBy: [{ order: "asc" }], sortable: true, publicPath: x => `/stories/${x.slug}`,
@@ -42,6 +43,7 @@ export const RESOURCES: Resource[] = [
       { name: "summary", label: "Short summary for cards", type: "textarea", required: true },
       { name: "body", label: "Full story", type: "markdown" },
       { name: "image", label: "Photo", type: "image", required: true },
+      { name: "gallery", label: "Photos from this story", type: "gallery", help: "Shown as a photo grid on the page. Visitors can tap to enlarge." },
       colour, published, order] },
   { key: "events", model: "event", label: "Events", singular: "event", intro: "Dates for the calendar. The featured event is shown large on the home page.", title: "title", image: "image",
     columns: ["dateLabel", "featured", "published"], orderBy: [{ featured: "desc" }, { order: "asc" }], sortable: true, publicPath: x => `/events/${x.slug}`,
@@ -55,6 +57,7 @@ export const RESOURCES: Resource[] = [
       { name: "summary", label: "Short summary for cards", type: "textarea", required: true },
       { name: "body", label: "Full details", type: "markdown" },
       { name: "image", label: "Photo", type: "image", required: true },
+      { name: "gallery", label: "Photos from this event", type: "gallery", help: "Shown as a photo grid on the page. Visitors can tap to enlarge." },
       { name: "featured", label: "Feature on the home page", type: "bool" },
       colour, published, order] },
   { key: "news", model: "post", label: "News", singular: "news post", intro: "Updates and announcements. Newest first.", title: "title", image: "image",
@@ -65,6 +68,7 @@ export const RESOURCES: Resource[] = [
       { name: "summary", label: "Short summary", type: "textarea", required: true },
       { name: "body", label: "Full text", type: "markdown" },
       { name: "image", label: "Photo", type: "image" },
+      { name: "gallery", label: "More photos", type: "gallery", help: "Shown as a photo grid on the page. Visitors can tap to enlarge." },
       { name: "publishedAt", label: "Date", type: "date" },
       published] },
   { key: "photos", model: "photo", label: "Gallery photos", singular: "photo", intro: "Every photo in the gallery. Featured photos also appear in the home page carousel.", title: "caption", image: "image",
@@ -115,6 +119,7 @@ export const RESOURCES: Resource[] = [
       { name: "summary", label: "Introduction", type: "textarea" },
       { name: "body", label: "Page text", type: "markdown" },
       { name: "image", label: "Top photo (optional)", type: "image" },
+      { name: "gallery", label: "More photos", type: "gallery", help: "Shown as a photo grid on the page. Visitors can tap to enlarge." },
       published] },
 ];
 

@@ -132,3 +132,12 @@
   .ad-table td,.ad-table th{padding:10px 8px}
   .ad-table{display:block;overflow-x:auto}
 }
+
+/* gallery field */
+.galf-list{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.galf-list li{background:var(--mist);border-radius:12px;overflow:hidden;display:grid}
+.galf-list img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.galf-acts{display:flex;gap:4px;padding:6px;flex-wrap:wrap}
+.galf-acts .ad-btn{padding:4px 8px;min-height:32px}
+.galf input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.picker-grid button.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset;opacity:.85}

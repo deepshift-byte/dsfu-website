@@ -564,3 +564,7 @@ a.story{text-decoration:none}
   .pager a{max-width:none}
   .pager a:last-child{text-align:left;margin-left:0}
 }
+
+/* photo set on detail pages */
+.pset{margin-top:48px}
+.pset h2{font-family:var(--head);font-size:clamp(24px,2.4vw,32px);line-height:1.15;margin:0 0 18px;color:var(--ink)}

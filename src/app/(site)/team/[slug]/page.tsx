@@ -16,6 +16,7 @@ export default async function Member({ params }: P) {
   const { slug } = await params;
   const t = await db.teamMember.findUnique({ where: { slug } });
   if (!t || !t.published) notFound();
+  const others = await db.teamMember.findMany({ where: { published: true, NOT: { id: t.id } }, orderBy: [{ leader: "desc" }, { order: "asc" }] });
   return (
     <>
       <PageHero title={t.name} lead={t.role} colour={t.colour} crumbs={[["Team", "/team"], [t.name]]} />
@@ -26,6 +27,16 @@ export default async function Member({ params }: P) {
           <div className="acts" style={{ marginTop: 28 }}><Link className="btn btn--soft" href="/team">Back to the team</Link><Link className="btn btn--blue" href="/contact">Contact us</Link></div>
         </div>
       </div></section>
+      {others.length ? (
+        <section className="sec sec--mist"><div className="wrap">
+          <div className="sec-head"><h2>Meet the rest of the team</h2></div>
+          <ul className="people-grid">{others.map(o => (
+            <li key={o.id} style={cv(o.colour)}>
+              <Link className="person" href={`/team/${o.slug}`}><div className="pic">{o.image ? <Img src={o.image} alt={o.name} w={600} h={600} /> : null}</div><h3>{o.name}</h3><p>{o.role}</p></Link>
+            </li>
+          ))}</ul>
+        </div></section>
+      ) : null}
     </>
   );
 }

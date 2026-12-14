@@ -42,6 +42,7 @@ model Programme {
   title     String
   summary   String
   body      String   @default("")
+  gallery   String[]  @default([])
   image     String
   colour    String   @default("sky")
   order     Int      @default(0)
@@ -56,6 +57,7 @@ model Story {
   category  String   @default("Families")
   summary   String
   body      String   @default("")
+  gallery   String[]  @default([])
   image     String
   colour    String   @default("sun")
   order     Int      @default(0)
@@ -74,6 +76,7 @@ model Event {
   location  String    @default("Kampala")
   summary   String
   body      String    @default("")
+  gallery   String[]  @default([])
   image     String
   colour    String    @default("sun")
   featured  Boolean   @default(false)
@@ -88,6 +91,7 @@ model Post {
   title       String
   summary     String
   body        String   @default("")
+  gallery   String[]  @default([])
   image       String
   publishedAt DateTime @default(now())
   published   Boolean  @default(true)
@@ -150,6 +154,7 @@ model Page {
   title     String
   summary   String   @default("")
   body      String   @default("")
+  gallery   String[]  @default([])
   image     String   @default("")
   published Boolean  @default(true)
   updatedAt DateTime @updatedAt

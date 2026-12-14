@@ -4,11 +4,12 @@ import { useActionState } from "react";
 import { saveItem, type ActionState } from "@/app/admin/actions";
 import type { Field } from "@/lib/admin/resources";
 import ImageField from "./ImageField";
+import GalleryField from "./GalleryField";
 import MarkdownField from "./MarkdownField";
 
-type V = Record<string, string | boolean | number>;
+type V = Record<string, string | boolean | number | string[]>;
 
-function Input({ f, v, err }: { f: Field; v: V[string]; err?: string }) {
+function Input({ f, v, err }: { f: Field; v: string | boolean | number; err?: string }) {
   const common = { id: `f-${f.name}`, name: f.name, "aria-invalid": err ? true : undefined };
   const help = f.help ? <span className="help">{f.help}</span> : null;
   const e = err ? <span className="err">{err}</span> : null;
@@ -23,7 +24,7 @@ function Input({ f, v, err }: { f: Field; v: V[string]; err?: string }) {
     );
     case "number": return <label htmlFor={common.id}>{f.label}{help}<input {...common} type="number" defaultValue={String(v)} />{e}</label>;
     case "date": return <label htmlFor={common.id}>{f.label}{help}<input {...common} type="date" defaultValue={String(v)} />{e}</label>;
-    case "slug": return <label htmlFor={common.id}>{f.label}<span className="help">The end of the page’s address. Leave empty to make it from the title.</span><input {...common} type="text" defaultValue={String(v)} pattern="[a-z0-9-]*" />{e}</label>;
+    case "slug": return <label htmlFor={common.id}>{f.label}<span className="help">The end of the page’s address. Leave empty to make it from the title.</span><input {...common} type="text" defaultValue={String(v)} pattern="[a-z0-9]+(-[a-z0-9]+)*" />{e}</label>;
     default: return <label htmlFor={common.id}>{f.label}{help}<input {...common} type="text" defaultValue={String(v)} required={f.required} />{e}</label>;
   }
 }
@@ -37,9 +38,11 @@ export default function ItemForm({ res, id, fields, values, library }: { res: st
       <input type="hidden" name="_res" value={res} />
       <input type="hidden" name="_id" value={id} />
       <div className="ad-card fm">
-        {main.map(f => f.type === "markdown"
+        {main.map(f => f.type === "gallery"
+          ? <GalleryField key={f.name} name={f.name} label={f.label} value={Array.isArray(values[f.name]) ? values[f.name] as string[] : []} library={library} help={f.help} error={s.errors?.[f.name]} />
+          : f.type === "markdown"
           ? <MarkdownField key={f.name} name={f.name} label={f.label} value={String(values[f.name] ?? "")} help={f.help} error={s.errors?.[f.name]} />
-          : <Input key={f.name} f={f} v={values[f.name]} err={s.errors?.[f.name]} />)}
+          : <Input key={f.name} f={f} v={values[f.name] as string} err={s.errors?.[f.name]} />)}
       </div>
       <div className="fm-side">
         <div className="ad-card fm">
@@ -49,7 +52,7 @@ export default function ItemForm({ res, id, fields, values, library }: { res: st
         <div className="ad-card fm">
           {side.map(f => f.type === "image"
             ? <ImageField key={f.name} name={f.name} label={f.label} value={String(values[f.name] ?? "")} library={library} help={f.help} error={s.errors?.[f.name]} />
-            : <Input key={f.name} f={f} v={values[f.name]} err={s.errors?.[f.name]} />)}
+            : <Input key={f.name} f={f} v={values[f.name] as string} err={s.errors?.[f.name]} />)}
         </div>
       </div>
     </form>

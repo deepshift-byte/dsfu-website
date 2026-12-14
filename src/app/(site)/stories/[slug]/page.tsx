@@ -1,3 +1,5 @@
+import Gallery from "@/components/site/Gallery";
+import { photosFor } from "@/lib/photos";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { md } from "@/lib/markdown";
@@ -15,12 +17,19 @@ export default async function StoryPage({ params }: P) {
   const i = all.findIndex(s => s.slug === slug);
   if (i < 0) notFound();
   const s = all[i];
+  const photos = await photosFor(s.gallery, s.image);
   return (
     <>
       <PageHero title={s.title} lead={s.summary} image={s.image} colour={s.colour} tag={s.category} crumbs={[["Stories", "/stories"], [s.title]]} />
       <section className="sec"><div className="wrap detail">
         <article>
           <Prose html={md(s.body || s.summary)} />
+          {photos.length ? (
+            <section className="pset" aria-labelledby="pset-h">
+              <h2 id="pset-h">Photos from this story</h2>
+              <Gallery photos={photos} filters={false} columns="3 200px" />
+            </section>
+          ) : null}
           <Pager base="/stories" prev={all[i - 1]} next={all[i + 1]} />
         </article>
         <aside>

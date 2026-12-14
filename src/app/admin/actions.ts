@@ -50,6 +50,16 @@ async function readField(f: Field, fd: FormData): Promise<unknown> {
       }
       return str(fd, f.name);
     }
+    case "gallery": {
+      const urls = fd.getAll(f.name).map(String).filter(Boolean);
+      for (const file of fd.getAll(`${f.name}__files`)) {
+        if (!(file instanceof File) || file.size === 0) continue;
+        const saved = await saveImage(file);
+        await db.media.create({ data: { url: saved.url, name: file.name, width: saved.width, height: saved.height, size: saved.size } });
+        urls.push(saved.url);
+      }
+      return [...new Set(urls)];
+    }
     default: return str(fd, f.name);
   }
 }
@@ -81,6 +91,26 @@ export async function saveItem(_p: ActionState, fd: FormData): Promise<ActionSta
   }
   refresh();
   redirect(`/admin/content/${res.key}?saved=1`);
+}
+
+export async function duplicateItem(fd: FormData) {
+  await requireUser();
+  const res = getResource(str(fd, "_res"));
+  if (!res) return;
+  const item = await model(res.model).findUnique({ where: { id: str(fd, "_id") } });
+  if (!item) return;
+  const data: Record<string, unknown> = {};
+  for (const f of res.fields) data[f.name] = item[f.name];
+  const t = res.fields.find(f => f.name === res.title) ? res.title : null;
+  if (t && typeof data[t] === "string") data[t] = `${data[t]} (copy)`;
+  if ("published" in data) data.published = false;
+  if ("featured" in data) data.featured = false;
+  const slugF = res.fields.find(f => f.type === "slug");
+  if (slugF) data[slugF.name] = `${item[slugF.name]}-copy-${Date.now().toString(36)}`;
+  if (res.fields.some(f => f.name === "order")) data.order = await model(res.model).count();
+  const copy = await model(res.model).create({ data });
+  refresh();
+  redirect(`/admin/content/${res.key}/${copy.id}?copied=1`);
 }
 
 export async function deleteItem(fd: FormData) {

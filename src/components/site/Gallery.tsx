@@ -5,7 +5,7 @@ import { Arrow, Close, COLOURS, LArrow, cv } from "./icons";
 type Ph = { id: string; image: string; caption: string; category: string };
 const CATS = [["all", "All"], ["awareness", "Awareness days"], ["sport", "Sport and talent"], ["health", "Health"], ["families", "Families"], ["partners", "Partners"]];
 
-export default function Gallery({ photos }: { photos: Ph[] }) {
+export default function Gallery({ photos, filters = true, columns }: { photos: Ph[]; filters?: boolean; columns?: string }) {
   const [cat, setCat] = useState("all");
   const [open, setOpen] = useState<number | null>(null);
   const list = photos.filter(p => cat === "all" || p.category === cat);
@@ -25,12 +25,12 @@ export default function Gallery({ photos }: { photos: Ph[] }) {
 
   return (
     <>
-      <div className="chips" role="group" aria-label="Filter photos">
+      {filters ? <div className="chips" role="group" aria-label="Filter photos">
         {CATS.filter(([k]) => k === "all" || photos.some(p => p.category === k)).map(([k, l]) => (
           <button key={k} type="button" className={`chip${cat === k ? " on" : ""}`} aria-pressed={cat === k} onClick={() => setCat(k)}>{l}</button>
         ))}
-      </div>
-      <div className="masonry">
+      </div> : null}
+      <div className="masonry" style={columns ? { columns } : undefined}>
         {list.map((p, i) => (
           <figure key={p.id} style={cv(COLOURS[i % 6])}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`Open photo: ${p.caption || "photo"}`}>
