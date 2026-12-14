@@ -28,11 +28,15 @@ mkdir -p "$HOME/dsfu-uploads"
 umask 077
 cat > .env <<EOF
 NODE_ENV=production
-DATABASE_URL="mysql://$DBUSER:$ENC@localhost:3306/$DBNAME"
+DATABASE_URL="mysql://$DBUSER:$ENC@localhost:3306/$DBNAME?connection_limit=3"
 APP_SECRET="$SECRET"
 STORAGE_DRIVER=local
 UPLOAD_DIR="$HOME/dsfu-uploads"
 SITE_URL="$SITE"
+# Shared hosting caps processes and threads: keep the app small
+TOKIO_WORKER_THREADS=1
+UV_THREADPOOL_SIZE=2
+VIPS_CONCURRENCY=1
 EOF
 chmod 600 .env
 echo "Saved settings to $APP/.env"
