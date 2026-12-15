@@ -27,7 +27,7 @@ export default async function SettingsPage({ params }: P) {
     if (user.role !== "admin") return <p className="note note--bad">Only administrators can change email settings.</p>;
     const smtp = await getSetting("smtp");
     return (<><div className="ad-top"><div><h1>Email (SMTP)</h1><p>Connect a mailbox so the website can email you about new messages, and so you can reply and send emails from the admin.</p></div></div>
-      <SmtpForm initial={{ host: smtp.host, port: smtp.port, secure: smtp.secure, user: smtp.user, hasPassword: Boolean(smtp.passwordEnc), fromName: smtp.fromName, fromEmail: smtp.fromEmail, notifyTo: smtp.notifyTo }} /></>);
+      <SmtpForm initial={{ host: smtp.host, port: smtp.port, secure: smtp.secure, user: smtp.user, hasPassword: Boolean(smtp.passwordEnc), fromName: smtp.fromName, fromEmail: smtp.fromEmail, notifyTo: smtp.notifyTo, imapHost: smtp.imapHost, imapPort: smtp.imapPort }} /></>);
   }
   const sec = SETTINGS_SECTIONS[section];
   if (!sec) notFound();

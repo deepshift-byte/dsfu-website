@@ -71,7 +71,7 @@ export const DEFAULTS = {
     mobileMoney: "",
     bank: "",
   },
-  smtp: { host: "", port: 587, secure: false, user: "", passwordEnc: "", fromName: "Down Syndrome Foundation Uganda", fromEmail: "", notifyTo: "" },
+  smtp: { host: "", port: 587, secure: false, user: "", passwordEnc: "", fromName: "Down Syndrome Foundation Uganda", fromEmail: "", notifyTo: "", imapHost: "", imapPort: 993 },
 };
 
 export type Settings = typeof DEFAULTS;

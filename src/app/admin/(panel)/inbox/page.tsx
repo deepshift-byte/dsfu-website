@@ -19,7 +19,7 @@ export default async function Inbox({ searchParams }: P) {
   return (
     <>
       <div className="ad-top">
-        <div><h1>Inbox</h1><p>Everything people send through the website forms. New messages are also emailed to you once email is set up.</p></div>
+        <div><h1>Website messages</h1><p>Everything people send through the website forms. Emails sent to info@ are under Email inbox. New messages are also emailed to you once email is set up.</p></div>
         <div className="ad-row"><Link className="ad-btn" href="/admin/compose">Write an email</Link><a className="ad-btn ad-btn--line" href={`/admin/export${f ? `?f=${f}` : ""}`} download>{f === "newsletter" ? "Download email list" : "Download as spreadsheet"}</a><form action={markAllRead}><button className="ad-btn ad-btn--line">Mark all as read</button></form></div>
       </div>
       {deleted ? <p className="note note--ok" style={{ marginBottom: 14 }}>Message deleted.</p> : null}

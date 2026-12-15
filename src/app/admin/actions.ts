@@ -11,6 +11,7 @@ import { saveImage } from "@/lib/storage";
 import { encrypt } from "@/lib/crypto";
 import { getSetting, setSetting, DEFAULTS, type Settings } from "@/lib/settings";
 import { sendMail, verifySmtp } from "@/lib/mail";
+import { testMailbox, setFlag, moveTo } from "@/lib/mailbox";
 import { getResource, slugify, type Field } from "@/lib/admin/resources";
 
 export type ActionState = { ok?: boolean; message?: string; errors?: Record<string, string> };
@@ -213,8 +214,13 @@ export async function saveSmtp(_p: ActionState, fd: FormData): Promise<ActionSta
     host: str(fd, "host"), port: Number(fd.get("port")) || 587, secure: fd.get("secure") === "on", user: str(fd, "user"),
     passwordEnc: pass ? encrypt(pass) : fd.get("clearPassword") === "on" ? "" : cur.passwordEnc,
     fromName: str(fd, "fromName"), fromEmail: str(fd, "fromEmail"), notifyTo: str(fd, "notifyTo"),
+    imapHost: str(fd, "imapHost"), imapPort: Number(fd.get("imapPort")) || 993,
   };
   await setSetting("smtp", next);
+  if (fd.get("_test") === "2") {
+    try { const r = await testMailbox(); return { ok: true, message: `Saved. The mailbox is connected: ${r.messages} emails in the inbox, ${r.unseen} unread.` }; }
+    catch (e) { return { ok: false, message: `Saved, but the mailbox refused the connection: ${e instanceof Error ? e.message : e}` }; }
+  }
   if (fd.get("_test") === "1") {
     try { await verifySmtp(); } catch (e) { return { ok: false, message: `Saved, but the mail server refused the connection: ${e instanceof Error ? e.message : e}` }; }
     const u = await requireUser();
@@ -224,13 +230,32 @@ export async function saveSmtp(_p: ActionState, fd: FormData): Promise<ActionSta
   return { ok: true, message: "Email settings saved." };
 }
 
+/* ---------- mailbox (info@ over IMAP) ---------- */
+export async function mailboxAction(fd: FormData) {
+  await requireUser();
+  const folder = str(fd, "folder"), uid = Number(fd.get("uid")), op = str(fd, "op");
+  const back = `/admin/mail?folder=${encodeURIComponent(folder)}`;
+  if (op === "seen" || op === "unseen" || op === "flag" || op === "unflag") {
+    await setFlag(folder, uid, op);
+    if (op === "unseen") redirect(back);
+    revalidatePath("/admin/mail", "layout");
+    return;
+  }
+  if (op === "trash" || op === "archive" || op === "inbox") {
+    await moveTo(folder, uid, op);
+    redirect(`${back}&moved=${op}`);
+  }
+}
+
 /* ---------- inbox ---------- */
 export async function replyTo(_p: ActionState, fd: FormData): Promise<ActionState> {
   const u = await requireUser();
-  const to = str(fd, "to"), subject = str(fd, "subject"), body = str(fd, "body"), submissionId = str(fd, "submissionId") || undefined;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return { message: "Enter a valid email address to send to." };
+  const to = str(fd, "to"), cc = str(fd, "cc"), subject = str(fd, "subject"), body = str(fd, "body"), submissionId = str(fd, "submissionId") || undefined;
+  const okAddr = (x: string) => x.split(",").map(a => a.trim()).filter(Boolean).every(a => /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(a) || /<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>$/.test(a));
+  if (!to || !okAddr(to)) return { message: "Enter a valid email address to send to. Separate several with commas." };
+  if (cc && !okAddr(cc)) return { message: "Check the Copy to addresses. Separate several with commas." };
   if (!subject || !body) return { message: "Write a subject and a message." };
-  const r = await sendMail({ to, subject, text: body, submissionId, sentBy: u.email });
+  const r = await sendMail({ to, cc: cc || undefined, subject, text: body, submissionId, sentBy: u.email, inReplyTo: str(fd, "inReplyTo") || undefined, references: str(fd, "references") || undefined });
   revalidatePath("/admin", "layout");
   return r.ok ? { ok: true, message: `Sent to ${to}.` } : { message: `Not sent: ${r.error}` };
 }
