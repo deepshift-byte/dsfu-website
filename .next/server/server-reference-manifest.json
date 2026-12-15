@@ -102,6 +102,18 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/reply/page": {
+          "moduleId": 43909,
+          "async": true
+        },
+        "app/admin/(panel)/mail/page": {
+          "moduleId": 8366,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -156,6 +168,18 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/reply/page": {
+          "moduleId": 43909,
+          "async": true
+        },
+        "app/admin/(panel)/mail/page": {
+          "moduleId": 8366,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -202,6 +226,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -236,6 +264,14 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/reply/page": {
+          "moduleId": 43909,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -264,6 +300,10 @@
         },
         "app/admin/(panel)/inbox/page": {
           "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
           "async": true
         },
         "app/admin/(panel)/media/page": {
@@ -296,6 +336,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -324,6 +368,10 @@
         },
         "app/admin/(panel)/inbox/page": {
           "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
           "async": true
         },
         "app/admin/(panel)/media/page": {
@@ -356,6 +404,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -384,6 +436,10 @@
         },
         "app/admin/(panel)/inbox/page": {
           "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
           "async": true
         },
         "app/admin/(panel)/media/page": {
@@ -416,6 +472,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -446,6 +506,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -457,6 +521,40 @@
       },
       "filename": "src/app/admin/actions.ts",
       "exportedName": "togglePublished"
+    },
+    "40dafe27f239562f6257e3e79ec718c049ebefbdd2": {
+      "workers": {
+        "app/admin/(panel)/content/[res]/[id]/page": {
+          "moduleId": 59023,
+          "async": true
+        },
+        "app/admin/(panel)/content/[res]/page": {
+          "moduleId": 99450,
+          "async": true
+        },
+        "app/admin/(panel)/inbox/[id]/page": {
+          "moduleId": 85347,
+          "async": true
+        },
+        "app/admin/(panel)/inbox/page": {
+          "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
+        "app/admin/(panel)/media/page": {
+          "moduleId": 7545,
+          "async": true
+        },
+        "app/admin/(panel)/users/page": {
+          "moduleId": 94349,
+          "async": true
+        }
+      },
+      "filename": "src/app/admin/actions.ts",
+      "exportedName": "mailboxAction"
     },
     "40dc9308f7c0756faa6b6554db75c65f1fc5e1a05e": {
       "workers": {
@@ -474,6 +572,10 @@
         },
         "app/admin/(panel)/inbox/page": {
           "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
           "async": true
         },
         "app/admin/(panel)/media/page": {
@@ -506,6 +608,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -534,6 +640,10 @@
         },
         "app/admin/(panel)/inbox/page": {
           "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
           "async": true
         },
         "app/admin/(panel)/media/page": {
@@ -570,6 +680,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -604,6 +718,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -634,6 +752,10 @@
           "moduleId": 65003,
           "async": true
         },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
+          "async": true
+        },
         "app/admin/(panel)/media/page": {
           "moduleId": 7545,
           "async": true
@@ -662,6 +784,10 @@
         },
         "app/admin/(panel)/inbox/page": {
           "moduleId": 65003,
+          "async": true
+        },
+        "app/admin/(panel)/mail/[uid]/page": {
+          "moduleId": 77720,
           "async": true
         },
         "app/admin/(panel)/media/page": {

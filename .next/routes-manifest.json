@@ -48,6 +48,22 @@
       "namedRegex": "^/admin/inbox/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/admin/mail/[uid]",
+      "regex": "^/admin/mail/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPuid": "nxtPuid"
+      },
+      "namedRegex": "^/admin/mail/(?<nxtPuid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/admin/mail/[uid]/reply",
+      "regex": "^/admin/mail/([^/]+?)/reply(?:/)?$",
+      "routeKeys": {
+        "nxtPuid": "nxtPuid"
+      },
+      "namedRegex": "^/admin/mail/(?<nxtPuid>[^/]+?)/reply(?:/)?$"
+    },
+    {
       "page": "/admin/settings/[section]",
       "regex": "^/admin/settings/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -172,6 +188,18 @@
       "regex": "^/admin/login(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/admin/login(?:/)?$"
+    },
+    {
+      "page": "/admin/mail",
+      "regex": "^/admin/mail(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/mail(?:/)?$"
+    },
+    {
+      "page": "/admin/mail-file",
+      "regex": "^/admin/mail\\-file(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/mail\\-file(?:/)?$"
     },
     {
       "page": "/admin/media",

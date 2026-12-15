@@ -25,6 +25,9 @@
   "/admin/(panel)/content/[res]/page": "/admin/content/[res]",
   "/admin/(panel)/inbox/[id]/page": "/admin/inbox/[id]",
   "/admin/(panel)/inbox/page": "/admin/inbox",
+  "/admin/(panel)/mail/[uid]/page": "/admin/mail/[uid]",
+  "/admin/(panel)/mail/[uid]/reply/page": "/admin/mail/[uid]/reply",
+  "/admin/(panel)/mail/page": "/admin/mail",
   "/admin/(panel)/media/page": "/admin/media",
   "/admin/(panel)/page": "/admin",
   "/admin/(panel)/sent/page": "/admin/sent",
@@ -32,6 +35,7 @@
   "/admin/(panel)/users/page": "/admin/users",
   "/admin/export/route": "/admin/export",
   "/admin/login/page": "/admin/login",
+  "/admin/mail-file/route": "/admin/mail-file",
   "/favicon.ico/route": "/favicon.ico",
   "/uploads/[name]/route": "/uploads/[name]"
 }

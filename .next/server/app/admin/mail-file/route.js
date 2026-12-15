@@ -1,0 +1,11 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/admin/mail-file/route.js")
+R.c("server/chunks/[externals]__1qsorgmtdr71v._.js")
+R.c("server/chunks/node_modules_next_0u3bo_4pyzqu3._.js")
+R.c("server/chunks/[externals]__1r1_u-ovjod_n._.js")
+R.c("server/chunks/[root-of-the-server]__0_1r9dcz6349w._.js")
+R.c("server/chunks/_04kfi6-572eab._.js")
+R.c("server/chunks/_08zqyiye9c_uv._.js")
+R.c("server/chunks/node_modules_next_dist_1g3187w6qdch4._.js")
+R.c("server/chunks/_next-internal_server_app_admin_mail-file_route_actions_mjs_1q8pbqpb-zfzg._.js")
+R.m(95981)
+module.exports=R.m(95981).exports

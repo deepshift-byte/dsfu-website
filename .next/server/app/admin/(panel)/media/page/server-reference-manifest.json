@@ -90,6 +90,16 @@
       "exportedName": "togglePublished",
       "filename": "src/app/admin/actions.ts"
     },
+    "40dafe27f239562f6257e3e79ec718c049ebefbdd2": {
+      "workers": {
+        "app/admin/(panel)/media/page": {
+          "moduleId": 7545,
+          "async": true
+        }
+      },
+      "exportedName": "mailboxAction",
+      "filename": "src/app/admin/actions.ts"
+    },
     "40dc9308f7c0756faa6b6554db75c65f1fc5e1a05e": {
       "workers": {
         "app/admin/(panel)/media/page": {

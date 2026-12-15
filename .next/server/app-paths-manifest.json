@@ -25,6 +25,9 @@
   "/admin/(panel)/content/[res]/page": "app/admin/(panel)/content/[res]/page.js",
   "/admin/(panel)/inbox/[id]/page": "app/admin/(panel)/inbox/[id]/page.js",
   "/admin/(panel)/inbox/page": "app/admin/(panel)/inbox/page.js",
+  "/admin/(panel)/mail/[uid]/page": "app/admin/(panel)/mail/[uid]/page.js",
+  "/admin/(panel)/mail/[uid]/reply/page": "app/admin/(panel)/mail/[uid]/reply/page.js",
+  "/admin/(panel)/mail/page": "app/admin/(panel)/mail/page.js",
   "/admin/(panel)/media/page": "app/admin/(panel)/media/page.js",
   "/admin/(panel)/page": "app/admin/(panel)/page.js",
   "/admin/(panel)/sent/page": "app/admin/(panel)/sent/page.js",
@@ -32,6 +35,7 @@
   "/admin/(panel)/users/page": "app/admin/(panel)/users/page.js",
   "/admin/export/route": "app/admin/export/route.js",
   "/admin/login/page": "app/admin/login/page.js",
+  "/admin/mail-file/route": "app/admin/mail-file/route.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/uploads/[name]/route": "app/uploads/[name]/route.js"
 }
