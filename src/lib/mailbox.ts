@@ -54,11 +54,23 @@ const ORDER: Folder["role"][] = ["inbox", "sent", "drafts", "archive", "junk", "
 
 async function folders(c: ImapFlow): Promise<Folder[]> {
   const list = await c.list({ statusQuery: { unseen: true } });
-  return list
+  const out: Folder[] = list
     .filter(f => !f.flags?.has("\\Noselect"))
-    .map(f => { const role = roleOf(f); return { path: f.path, name: LABEL[role] || f.name, role, unseen: f.status?.unseen }; })
+    .map(f => { const role = roleOf(f); return { path: f.path, name: LABEL[role] || f.name, role, unseen: f.status?.unseen }; });
+  // Two folders with the same label (a mailbox can have both "Junk" and "INBOX.spam"): show their own names instead.
+  const dup = new Set(out.map(f => f.name).filter((n, i, a) => a.indexOf(n) !== i));
+  for (const f of out) {
+    if (dup.has(f.name)) { const own = list.find(l => l.path === f.path)?.name || f.path; f.name = own.charAt(0).toUpperCase() + own.slice(1); }
+  }
+  return out
     .sort((a, b) => ORDER.indexOf(a.role) - ORDER.indexOf(b.role) || a.name.localeCompare(b.name));
 }
+
+// New folders go where this mailbox keeps its standard ones (top level, or under "INBOX.").
+const prefixed = (all: Folder[]) => {
+  const std = all.find(f => f.role === "sent" || f.role === "trash" || f.role === "drafts");
+  return std ? std.path.startsWith("INBOX.") : all.some(f => f.path.startsWith("INBOX."));
+};
 
 const addr = (a?: AddressObject | AddressObject[]) => (Array.isArray(a) ? a.map(x => x.text).join(", ") : a?.text || "");
 const envName = (l?: { name?: string; address?: string }[]) => (l || []).map(x => x.name || x.address || "").join(", ");
@@ -159,7 +171,7 @@ export async function moveTo(path: string, uid: number, role: Folder["role"]) {
     let target = all.find(f => f.role === role);
     if (!target && (role === "trash" || role === "archive")) {
       const name = role === "trash" ? "Trash" : "Archive";
-      const base = all.some(f => f.path.startsWith("INBOX.")) ? `INBOX.${name}` : name;
+      const base = prefixed(all) ? `INBOX.${name}` : name;
       await c.mailboxCreate(base).catch(() => {});
       target = { path: base, name, role };
     }
@@ -177,7 +189,7 @@ export async function saveToSent(raw: Buffer) {
     const all = await folders(c);
     let sent = all.find(f => f.role === "sent");
     if (!sent) {
-      const base = all.some(f => f.path.startsWith("INBOX.")) ? "INBOX.Sent" : "Sent";
+      const base = prefixed(all) ? "INBOX.Sent" : "Sent";
       await c.mailboxCreate(base).catch(() => {});
       sent = { path: base, name: "Sent", role: "sent" };
     }
