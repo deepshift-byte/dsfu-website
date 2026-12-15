@@ -32,7 +32,7 @@ startServer({
   port: currentPort,
   allowRetry: false,
   keepAliveTimeout,
-}).catch((err) => {
+}).then(() => { /* dsfu: public origin */ if (process.env.SITE_URL) process.env.__NEXT_PRIVATE_ORIGIN = process.env.SITE_URL.replace(/\/$/, "") }).catch((err) => {
   console.error(err);
   process.exit(1);
 });
